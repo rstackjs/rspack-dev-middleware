@@ -1401,7 +1401,7 @@ describe.each([
         it('should return the "200" code for the "GET" request with multiple range header which is ignored', async () => {
           const response = await req
             .get("/bundle.js")
-            .set("Range", "bytes=3000-3100,3200-3300");
+            .set("Range", "bytes=0-9,20-29");
 
           expect(response.statusCode).toBe(200);
         });
@@ -5023,8 +5023,7 @@ describe.each([
             framework,
             compiler,
             {
-              // eslint-disable-next-line no-unused-vars
-              headers: (req, res, context) => {
+              headers: (req, res, _context) => {
                 res.setHeader("X-nonsense-1", "yes");
                 res.setHeader("X-nonsense-2", "no");
               },

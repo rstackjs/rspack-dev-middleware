@@ -23,6 +23,12 @@ define.lint(({ globalIgnores, js, ts }) => [
   js.configs.recommended,
   ts.configs.recommended,
   {
+    files: ["types/**/*.d.ts"],
+    rules: {
+      "@typescript-eslint/no-unused-vars": "off",
+    },
+  },
+  {
     rules: {
       "@typescript-eslint/no-explicit-any": "off",
     },

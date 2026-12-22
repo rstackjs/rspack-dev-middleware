@@ -413,6 +413,11 @@ declare function rdm<
   compiler: Compiler | MultiCompiler,
   options?: Options<RequestInternal, ResponseInternal> | undefined,
 ): API<RequestInternal, ResponseInternal>;
+declare namespace rdm {
+  export { hapiWrapper };
+  export { koaWrapper };
+  export { honoWrapper };
+}
 export type HapiPluginBase<S, O> = {
   /**
    * register
